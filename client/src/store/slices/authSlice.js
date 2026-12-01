@@ -2,10 +2,19 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import api from '../../lib/api';
 const token = localStorage.getItem('cc_token');
 const userStr = localStorage.getItem('cc_user');
+let parsedUser = null;
+try {
+    if (userStr && userStr !== 'undefined') {
+        parsedUser = JSON.parse(userStr);
+    }
+} catch {
+    localStorage.removeItem('cc_user');
+    localStorage.removeItem('cc_token');
+}
 const initialState = {
-    user: userStr ? JSON.parse(userStr) : null,
+    user: parsedUser,
     token: token || null,
-    isAuthenticated: !!token,
+    isAuthenticated: !!(token && parsedUser),
     loading: false,
     error: null,
 };
