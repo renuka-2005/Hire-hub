@@ -1,9 +1,14 @@
 import axios from 'axios';
 
 const rawApiUrl = import.meta.env.VITE_API_URL?.trim();
+const fallbackProdUrl =
+  typeof window !== 'undefined' && window.location.hostname === 'hire-hub-ynek.onrender.com'
+    ? 'https://hire-hub1.onrender.com/api'
+    : '/api';
+
 const baseURL = rawApiUrl
   ? `${rawApiUrl.replace(/\/+$/, '')}/api`
-  : '/api';
+  : fallbackProdUrl;
 
 const api = axios.create({
   baseURL,

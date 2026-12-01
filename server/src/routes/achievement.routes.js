@@ -8,9 +8,12 @@ import { uploadDocument } from '../config/cloudinary.js';
 
 const router = express.Router();
 
+// Public Hall of Fame (verified & public only)
+router.get('/', getAllAchievements);
+router.get('/public', getAllAchievements);
+
 router.use(protect);
 
-router.get('/', getAllAchievements);
 router.get('/my', getMyAchievements);
 router.post('/', uploadDocument.single('proof'), createAchievement);
 router.patch('/:id/verify', tpoOnly, verifyAchievement);

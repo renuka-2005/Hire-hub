@@ -47,8 +47,8 @@ export default function Home() {
             totalStudents: s.totalStudents || prev.totalStudents,
             placedStudents: s.placedStudents || prev.placedStudents,
             placementRate: s.placementRate || prev.placementRate,
-            highestPackage: s.highestPackage || prev.highestPackage,
-            averagePackage: s.averagePackage || prev.averagePackage,
+            highestPackage: s.highestPackage ?? s.maxPackage ?? prev.highestPackage,
+            averagePackage: s.averagePackage ?? s.avgPackage ?? prev.averagePackage,
             totalCompanies: s.totalCompanies || prev.totalCompanies,
           }));
         }

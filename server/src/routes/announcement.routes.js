@@ -7,9 +7,12 @@ import { protect, tpoOnly } from '../middleware/auth.middleware.js';
 
 const router = express.Router();
 
+// Public announcements
+router.get('/', getAllAnnouncements);
+router.get('/public', getAllAnnouncements);
+
 router.use(protect);
 
-router.get('/', getAllAnnouncements);
 router.post('/', tpoOnly, createAnnouncement);
 router.put('/:id', tpoOnly, updateAnnouncement);
 router.patch('/:id/read', markAsRead);

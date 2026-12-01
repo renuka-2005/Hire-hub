@@ -8,7 +8,7 @@ export const getAllAchievements = async (req, res) => {
     const { page = 1, limit = 20, category, isVerified, isPublic = true, student } = req.query;
     const filter = {};
     if (category) filter.category = category;
-    if (req.user.role === 'student') {
+    if (!req.user || req.user.role === 'student') {
       filter.isVerified = true;
       filter.isPublic = true;
     } else {

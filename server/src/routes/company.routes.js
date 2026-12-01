@@ -8,10 +8,12 @@ import { uploadProfile } from '../config/cloudinary.js';
 
 const router = express.Router();
 
-router.use(protect);
-
+// Public company directory
 router.get('/', getAllCompanies);
 router.get('/:id', getCompany);
+
+router.use(protect);
+
 router.post('/', tpoOnly, uploadProfile.single('logo'), createCompany);
 router.put('/:id', tpoOnly, uploadProfile.single('logo'), updateCompany);
 router.delete('/:id', tpoOnly, deleteCompany);

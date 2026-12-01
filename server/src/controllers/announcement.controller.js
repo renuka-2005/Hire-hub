@@ -11,7 +11,7 @@ export const getAllAnnouncements = async (req, res) => {
     const filter = { isActive: true };
     if (type) filter.type = type;
     if (priority) filter.priority = priority;
-    if (req.user.role === 'student') {
+    if (!req.user || req.user.role === 'student') {
       filter.$or = [{ 'targetAudience.all': true }];
     }
 
@@ -24,7 +24,7 @@ export const getAllAnnouncements = async (req, res) => {
     const total = await Announcement.countDocuments(filter);
 
     // Mark read status for student
-    if (req.user.role === 'student') {
+    if (req.user?.role === 'student') {
       const userId = req.user._id.toString();
       const result = announcements.map((a) => ({
         ...a.toObject(),
