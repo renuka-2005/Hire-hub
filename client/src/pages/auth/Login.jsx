@@ -42,7 +42,7 @@ export default function Login() {
             <GraduationCap className="text-white" size={30} />
           </Link>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Campus<span className="text-teal-400">Connect</span>
+            Hire<span className="text-teal-400">Hub</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-1">College Placement & Career Portal</p>
         </div>
