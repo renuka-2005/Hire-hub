@@ -3,12 +3,12 @@ import {
   getAllAnnouncements, createAnnouncement, markAsRead,
   deleteAnnouncement, updateAnnouncement,
 } from '../controllers/announcement.controller.js';
-import { protect, tpoOnly } from '../middleware/auth.middleware.js';
+import { protect, optionalProtect, tpoOnly } from '../middleware/auth.middleware.js';
 
 const router = express.Router();
 
-// Public announcements
-router.get('/', getAllAnnouncements);
+// Public announcements (optionalProtect populates req.user for read status & TPO view)
+router.get('/', optionalProtect, getAllAnnouncements);
 router.get('/public', getAllAnnouncements);
 
 router.use(protect);
